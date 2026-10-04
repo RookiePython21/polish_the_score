@@ -10,12 +10,12 @@ export function Hero() {
   return (
     <section className="relative isolate overflow-hidden">
       <Image
-        src="/images/hero-trophies.webp"
-        alt="Gold dance competition trophies and first-place ribbons under a single stage spotlight"
+        src="/images/hero-stage.webp"
+        alt="Empty competition stage under rows of spotlights and haze, with a reflective floor"
         fill
         priority
         sizes="100vw"
-        className="-z-20 object-cover object-[70%_center] opacity-60 md:opacity-100"
+        className="-z-20 object-cover object-center opacity-60 md:opacity-100"
       />
       {/* Fade to stage-black on the text side and at the bottom */}
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-stage via-stage/85 to-stage/10" />
