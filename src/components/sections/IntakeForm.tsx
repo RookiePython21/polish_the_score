@@ -114,7 +114,14 @@ export function IntakeForm() {
         <Trophy className="size-12 text-brand-light" aria-hidden />
         <h2 className="mt-5 text-3xl uppercase text-foil">
           To finalize your order, please Venmo {payment.amount} to{" "}
-          <span className="whitespace-nowrap normal-case">{payment.venmo}</span>
+          <a
+            href={payment.venmoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="whitespace-nowrap normal-case text-brand-light underline underline-offset-4"
+          >
+            {payment.venmo}
+          </a>
         </h2>
         <p className="mt-4 max-w-md text-muted-foreground">
           We&apos;ve got your request. We&apos;ll reply by email to confirm your service and next steps.

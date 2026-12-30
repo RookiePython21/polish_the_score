@@ -7,7 +7,9 @@ export const contact = {
 
 export const payment = {
   amount: "$100",
-  venmo: "polish-the-score",
+  venmo: "@polish-the-score",
+  // Opens the Venmo app on phones that have it, otherwise the website.
+  venmoUrl: "https://venmo.com/u/polish-the-score",
 }
 
 export const brand = {
