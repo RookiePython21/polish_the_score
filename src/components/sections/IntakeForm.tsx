@@ -1,12 +1,12 @@
 "use client"
 
-import { useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { upload } from "@vercel/blob/client"
 import { CheckCircle2, ChevronDown, Film, Loader2, Mail, Trophy, UploadCloud, X } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Input, Label, NativeSelect, Textarea } from "@/components/ui/input"
-import { contact } from "@/content/site"
+import { contact, payment } from "@/content/site"
 import { MAX_VIDEO_BYTES, MAX_VIDEO_MB } from "@/lib/upload"
 import type { IntakeFormValues } from "@/types"
 
@@ -23,6 +23,12 @@ export function IntakeForm() {
   const [status, setStatus] = useState<Status>("idle")
   const [error, setError] = useState("")
   const fileInput = useRef<HTMLInputElement>(null)
+  const confirmation = useRef<HTMLDivElement>(null)
+
+  // The form is much taller than the confirmation, so bring the payment step into view.
+  useEffect(() => {
+    if (status === "done") confirmation.current?.scrollIntoView({ block: "center" })
+  }, [status])
 
   const busy = status === "uploading" || status === "sending"
 
@@ -104,9 +110,12 @@ export function IntakeForm() {
 
   if (status === "done") {
     return (
-      <div className="scorecard flex flex-col items-center p-10 text-center">
+      <div ref={confirmation} role="status" className="scorecard flex flex-col items-center p-10 text-center">
         <Trophy className="size-12 text-brand-light" aria-hidden />
-        <h2 className="mt-5 text-3xl uppercase text-foil">Your routine is in the judges&apos; hands.</h2>
+        <h2 className="mt-5 text-3xl uppercase text-foil">
+          To finalize your order, please Venmo {payment.amount} to{" "}
+          <span className="whitespace-nowrap normal-case">{payment.venmo}</span>
+        </h2>
         <p className="mt-4 max-w-md text-muted-foreground">
           We&apos;ve got your request. We&apos;ll reply by email to confirm your service and next steps.
         </p>

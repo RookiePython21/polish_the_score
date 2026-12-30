@@ -5,6 +5,11 @@ export const contact = {
   phone: "", // optional — leave empty to hide
 }
 
+export const payment = {
+  amount: "$100",
+  venmo: "polish-the-score",
+}
+
 export const brand = {
   name: "Polish The Score",
   descriptor: "Competitive Dance Critique & Consulting",
