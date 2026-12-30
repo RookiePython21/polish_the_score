@@ -49,10 +49,7 @@ export async function POST(request: Request) {
     notes: clean(raw.notes, 5000),
   }
 
-  const serviceName =
-    values.service === "not-sure"
-      ? "Not sure yet — help me choose"
-      : services.find((s) => s.slug === values.service)?.name
+  const serviceName = services.find((s) => s.slug === values.service)?.name
 
   const errors: string[] = []
   if (!serviceName) errors.push("Choose a service.")

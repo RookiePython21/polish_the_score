@@ -1,4 +1,4 @@
-export type ServiceSlug = "quick-polish" | "full-routine-polish" | "coach-consultation"
+export type ServiceSlug = "full-routine-polish"
 
 export interface ServiceTier {
   slug: ServiceSlug
@@ -8,7 +8,6 @@ export interface ServiceTier {
   includes: string[]
   idealFor: string
   cta: string
-  featured?: boolean
 }
 
 export interface FAQItem {
@@ -27,7 +26,7 @@ export interface Step {
 }
 
 export interface IntakeFormValues {
-  service: ServiceSlug | "not-sure"
+  service: ServiceSlug
   name: string
   email: string
   team: string

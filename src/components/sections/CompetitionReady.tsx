@@ -4,7 +4,7 @@ import { CritiqueButton } from "@/components/CritiqueButton"
 import { SectionHeading } from "@/components/SectionHeading"
 import { competitionReady } from "@/content/site"
 
-// The homepage's single offer. The full service list lives on /services.
+// The homepage's single offer. Service details live on /services.
 export function CompetitionReady() {
   return (
     <section id="services" className="scroll-mt-20 py-20 md:py-28">

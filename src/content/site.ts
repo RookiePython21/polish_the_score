@@ -1,8 +1,7 @@
 import type { FAQItem, ServiceTier, Step, TitledItem } from "@/types"
 
-// TODO(client): confirm contact email / phone before launch.
 export const contact = {
-  email: "hello@polishthescore.com", // PLACEHOLDER — replace with the client's real address
+  email: "polishthescore@gmail.com",
   phone: "", // optional — leave empty to hide
 }
 
@@ -122,7 +121,7 @@ export const approach: TitledItem[] = [
 ]
 
 export const howItWorks: Step[] = [
-  { title: "Choose Your Service", body: ["Select the critique option that best fits your team's needs."] },
+  { title: "Request Your Critique", body: ["Fill out the form and tell us about your team."] },
   { title: "Submit Your Video", body: ["Send us a video of your performance along with any information you'd like us to consider."] },
   {
     title: "We Watch & Analyze",
@@ -169,23 +168,6 @@ export const competitionReady = {
 
 export const services: ServiceTier[] = [
   {
-    slug: "quick-polish",
-    name: "Quick Polish",
-    tagline: "A focused look at the details that stand out most.",
-    description: [
-      "Perfect for coaches who want another set of eyes on their routine without a full detailed breakdown.",
-    ],
-    includes: [
-      "Performance review",
-      "Key strengths",
-      "Primary areas for improvement",
-      "Important corrections",
-      "Practice priorities",
-    ],
-    idealFor: "Coaches looking for a focused outside perspective before competition.",
-    cta: "Get Started",
-  },
-  {
     slug: "full-routine-polish",
     name: "Full Routine Polish",
     tagline: "A detailed look at your performance from beginning to end.",
@@ -210,27 +192,6 @@ export const services: ServiceTier[] = [
     ],
     idealFor: "Teams preparing for competition or coaches who want a comprehensive outside evaluation.",
     cta: "Get Your Full Critique",
-    featured: true,
-  },
-  {
-    slug: "coach-consultation",
-    name: "Coach Consultation",
-    tagline: "Sometimes you need to talk it through.",
-    description: [
-      "This option combines your video critique with a one-on-one consultation.",
-      "We'll review your routine and discuss your questions, concerns and areas you'd like to improve.",
-    ],
-    includes: [
-      "Video critique",
-      "Personalized feedback",
-      "One-on-one coach consultation",
-      "Questions and discussion",
-      "Practice recommendations",
-      "Competition preparation discussion",
-    ],
-    idealFor:
-      "Coaches who want detailed feedback and the opportunity to talk through their routine with another experienced coach.",
-    cta: "Book a Consultation",
   },
 ]
 
@@ -338,10 +299,6 @@ export const faqs: FAQItem[] = [
     question: "Is our video private?",
     answer:
       "Your submitted video and critique will be treated as private and will not be shared publicly without your permission.",
-  },
-  {
-    question: "What if I'm not sure which service I need?",
-    answer: "That's okay. Contact us and we'll help you determine which option best fits your team's needs.",
   },
 ]
 

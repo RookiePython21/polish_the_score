@@ -14,7 +14,7 @@ import { brand } from "@/content/site"
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Quick Polish, Full Routine Polish and Coach Consultation: video critiques for competitive dance teams that cover technique, timing, synchronization, formations, transitions, musicality and performance.",
+    "Full Routine Polish: a detailed video critique for competitive dance teams that covers technique, timing, synchronization, formations, transitions, musicality and performance.",
 }
 
 export default function ServicesPage() {
