@@ -6,21 +6,17 @@ import { CheckCircle2, ChevronDown, Film, Loader2, Mail, Trophy, UploadCloud, X 
 
 import { Button } from "@/components/ui/button"
 import { Input, Label, NativeSelect, Textarea } from "@/components/ui/input"
-import { contact, services } from "@/content/site"
+import { contact } from "@/content/site"
 import { MAX_VIDEO_BYTES, MAX_VIDEO_MB } from "@/lib/upload"
-import type { IntakeFormValues, ServiceSlug } from "@/types"
+import type { IntakeFormValues } from "@/types"
 
 type Status = "idle" | "uploading" | "sending" | "done" | "error"
-
-interface IntakeFormProps {
-  initialService?: ServiceSlug
-}
 
 function formatMB(bytes: number) {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`
 }
 
-export function IntakeForm({ initialService }: IntakeFormProps) {
+export function IntakeForm() {
   const [file, setFile] = useState<File | null>(null)
   const [fileError, setFileError] = useState("")
   const [progress, setProgress] = useState(0)
@@ -127,16 +123,8 @@ export function IntakeForm({ initialService }: IntakeFormProps) {
         <div className="grid gap-2">
           <Label htmlFor="service">Service *</Label>
           <div className="relative">
-            <NativeSelect id="service" name="service" required defaultValue={initialService ?? ""}>
-              <option value="" disabled>
-                Choose a service
-              </option>
-              {services.map((s) => (
-                <option key={s.slug} value={s.slug}>
-                  {s.name}
-                </option>
-              ))}
-              <option value="not-sure">Not sure yet — help me choose</option>
+            <NativeSelect id="service" name="service" required>
+              <option value="full-routine-polish">Full Routine Polish ($100)</option>
             </NativeSelect>
             <ChevronDown className="pointer-events-none absolute right-3 top-1/2 size-5 -translate-y-1/2 text-brand" aria-hidden />
           </div>

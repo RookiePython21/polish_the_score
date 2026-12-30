@@ -2,22 +2,14 @@ import type { Metadata } from "next"
 import { ShieldCheck, Star } from "lucide-react"
 
 import { IntakeForm } from "@/components/sections/IntakeForm"
-import { credentials, disclaimer, services } from "@/content/site"
-import type { ServiceSlug } from "@/types"
+import { credentials, disclaimer } from "@/content/site"
 
 export const metadata: Metadata = {
   title: "Get Your Critique",
   description: "Submit your competitive dance routine for a detailed, constructive critique. Upload your video or share a link.",
 }
 
-export default async function GetStartedPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ service?: string | string[] }>
-}) {
-  const { service } = await searchParams
-  const initialService = services.find((s) => s.slug === service)?.slug as ServiceSlug | undefined
-
+export default function GetStartedPage() {
   return (
     <section className="spotlight py-16 md:py-24">
       <div className="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-[1fr_1.4fr]">
@@ -51,7 +43,7 @@ export default async function GetStartedPage({
           </div>
         </div>
 
-        <IntakeForm initialService={initialService} />
+        <IntakeForm />
       </div>
     </section>
   )

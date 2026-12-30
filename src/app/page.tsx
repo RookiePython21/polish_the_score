@@ -1,4 +1,5 @@
 import { Approach } from "@/components/sections/Approach"
+import { CompetitionReady } from "@/components/sections/CompetitionReady"
 import { Credentials } from "@/components/sections/Credentials"
 import { CTA } from "@/components/sections/CTA"
 import { DoneTheWork } from "@/components/sections/DoneTheWork"
@@ -7,7 +8,6 @@ import { ForCoaches } from "@/components/sections/ForCoaches"
 import { Hero } from "@/components/sections/Hero"
 import { HowItWorks } from "@/components/sections/HowItWorks"
 import { MoreThanAScore } from "@/components/sections/MoreThanAScore"
-import { ServiceTiers } from "@/components/sections/ServiceTiers"
 import { WhatWeDo } from "@/components/sections/WhatWeDo"
 
 export default function Home() {
@@ -20,7 +20,7 @@ export default function Home() {
       <MoreThanAScore />
       <Approach />
       <HowItWorks />
-      <ServiceTiers variant="preview" />
+      <CompetitionReady />
       <ForCoaches />
       <FAQ />
       <CTA />

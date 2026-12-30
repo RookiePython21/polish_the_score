@@ -148,6 +148,25 @@ export const howItWorks: Step[] = [
   },
 ]
 
+// Homepage offer (single option).
+export const competitionReady = {
+  heading: ["Let's get", "competition ready"],
+  tagline: "Know exactly what to work on before you hit the floor.",
+  description:
+    "From the opening count to the final pose, we'll evaluate your routine, uncover the details that could be costing you points, and help you prioritize the corrections that matter most.",
+  includes: [
+    "Complete performance evaluation",
+    "Detailed technical breakdown",
+    "Timing, precision and synchronization",
+    "Strengths and potential scoring opportunities",
+    "Actionable corrections",
+    "Recommended practice priorities",
+    "Private one-on-one coach consultation",
+  ],
+  idealFor: "Teams preparing for competition and coaches looking to maximize their routine's potential.",
+  cta: "Polish Your Routine",
+}
+
 export const services: ServiceTier[] = [
   {
     slug: "quick-polish",

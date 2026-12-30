@@ -6,16 +6,7 @@ import { SectionHeading } from "@/components/SectionHeading"
 import { services } from "@/content/site"
 import { cn } from "@/lib/utils"
 
-interface ServiceTiersProps {
-  // "preview" trims long include lists and links to /services; "full" shows everything.
-  variant?: "preview" | "full"
-}
-
-const PREVIEW_INCLUDES = 5
-
-export function ServiceTiers({ variant = "full" }: ServiceTiersProps) {
-  const preview = variant === "preview"
-
+export function ServiceTiers() {
   return (
     <section id="services" className="scroll-mt-20 py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
@@ -23,8 +14,6 @@ export function ServiceTiers({ variant = "full" }: ServiceTiersProps) {
 
         <div className="mt-14 grid items-start gap-6 lg:grid-cols-3">
           {services.map((tier) => {
-            const includes = preview ? tier.includes.slice(0, PREVIEW_INCLUDES) : tier.includes
-            const hidden = tier.includes.length - includes.length
             return (
               <article
                 key={tier.slug}
@@ -54,22 +43,14 @@ export function ServiceTiers({ variant = "full" }: ServiceTiersProps) {
                 <div className="foil-divider my-6 opacity-40" />
 
                 <p className="text-xs font-semibold uppercase tracking-[0.25em] text-brand-light">Includes</p>
-                <ul className={cn("mt-4 grid gap-2.5", !preview && tier.includes.length > 8 && "sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2")}>
-                  {includes.map((item) => (
+                <ul className={cn("mt-4 grid gap-2.5", tier.includes.length > 8 && "sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2")}>
+                  {tier.includes.map((item) => (
                     <li key={item} className="flex items-start gap-2.5">
                       <Check className="mt-0.5 size-4 shrink-0 text-brand" aria-hidden />
                       <span>{item}</span>
                     </li>
                   ))}
                 </ul>
-                {hidden > 0 && (
-                  <Link
-                    href={`/services#${tier.slug}`}
-                    className="mt-3 text-sm text-brand-light underline-offset-4 hover:underline"
-                  >
-                    + {hidden} more areas reviewed
-                  </Link>
-                )}
 
                 <p className="mt-6 rounded-md border border-border bg-stage/60 p-4 text-sm text-muted-foreground">
                   <span className="font-semibold uppercase tracking-wider text-brand-light">Ideal for: </span>
