@@ -2,6 +2,7 @@ import { NextResponse } from "next/server"
 import { Resend } from "resend"
 
 import { services } from "@/content/site"
+import { createCheckoutUrl } from "@/lib/stripe"
 import type { IntakeFormValues } from "@/types"
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -71,6 +72,7 @@ export async function POST(request: Request) {
     ["Uploaded video", values.uploadedVideoUrl],
     ["Video link", values.videoUrl],
     ["Notes", values.notes],
+    ["Payment", "Not confirmed yet. If they pay by card, a separate PAID email will follow."],
   ]
   const filled = rows.filter(([, v]) => v)
 
@@ -99,5 +101,12 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "send_failed" }, { status: 502 })
   }
 
-  return NextResponse.json({ ok: true })
+  const checkoutUrl = await createCheckoutUrl({
+    serviceName: serviceName!,
+    name: values.name,
+    email: values.email,
+    team: values.team,
+  })
+
+  return NextResponse.json({ ok: true, checkoutUrl })
 }

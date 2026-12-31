@@ -7,6 +7,7 @@ export const contact = {
 
 export const payment = {
   amount: "$100",
+  amountCents: 10000, // what Stripe charges; keep in step with `amount` above
   venmo: "@polish-the-score",
   // Venmo payment link with the amount filled in: opens the app on phones, the website on computers.
   // Keep the amount here in step with `amount` above.

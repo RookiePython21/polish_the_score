@@ -4,9 +4,11 @@ import { useEffect, useRef, useState } from "react"
 import { upload } from "@vercel/blob/client"
 import { CheckCircle2, ChevronDown, Film, Loader2, Mail, Trophy, UploadCloud, X } from "lucide-react"
 
+import { PaymentOptions } from "@/components/PaymentOptions"
 import { Button } from "@/components/ui/button"
 import { Input, Label, NativeSelect, Textarea } from "@/components/ui/input"
-import { contact, payment } from "@/content/site"
+import { contact } from "@/content/site"
+import { saveCheckoutUrl } from "@/lib/checkout-storage"
 import { MAX_VIDEO_BYTES, MAX_VIDEO_MB } from "@/lib/upload"
 import type { IntakeFormValues } from "@/types"
 
@@ -22,6 +24,7 @@ export function IntakeForm() {
   const [progress, setProgress] = useState(0)
   const [status, setStatus] = useState<Status>("idle")
   const [error, setError] = useState("")
+  const [checkoutUrl, setCheckoutUrl] = useState<string | null>(null)
   const fileInput = useRef<HTMLInputElement>(null)
   const confirmation = useRef<HTMLDivElement>(null)
 
@@ -97,7 +100,13 @@ export function IntakeForm() {
             : body.error
         )
       }
+      const { checkoutUrl: url } = (await res.json()) as { checkoutUrl: string | null }
+      setCheckoutUrl(url)
       setStatus("done")
+      if (url) {
+        saveCheckoutUrl(url)
+        window.location.assign(url)
+      }
     } catch (err) {
       setStatus("error")
       setError(
@@ -113,19 +122,13 @@ export function IntakeForm() {
       <div ref={confirmation} role="status" className="scorecard flex flex-col items-center p-10 text-center">
         <Trophy className="size-12 text-brand-light" aria-hidden />
         <h2 className="mt-5 text-3xl uppercase text-foil">
-          To finalize your order, please Venmo {payment.amount} to{" "}
-          <a
-            href={payment.venmoUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="whitespace-nowrap normal-case text-brand-light underline underline-offset-4"
-          >
-            {payment.venmo}
-          </a>
+          {checkoutUrl ? "Taking you to checkout…" : "One last step: payment"}
         </h2>
         <p className="mt-4 max-w-md text-muted-foreground">
-          We&apos;ve got your request. We&apos;ll reply by email to confirm your service and next steps.
+          We&apos;ve got your request.{" "}
+          {checkoutUrl ? "If checkout doesn't open, use the button below." : "Send your payment to finalize your order."}
         </p>
+        <PaymentOptions checkoutUrl={checkoutUrl} />
         <p className="mt-6 font-display text-lg uppercase tracking-wide text-brand-light">
           Refine the details. Elevate the performance.
         </p>
@@ -260,12 +263,12 @@ export function IntakeForm() {
             </>
           ) : (
             <>
-              <CheckCircle2 /> Submit for Critique
+              <CheckCircle2 /> Submit & Continue to Payment
             </>
           )}
         </Button>
         <p className="text-center text-xs text-muted-foreground">
-          We&apos;ll reply by email to confirm your service and next steps. * Required
+          Next: secure payment. Then we&apos;ll reply by email with next steps. * Required
         </p>
       </form>
 
